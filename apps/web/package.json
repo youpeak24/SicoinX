@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && node scripts/seo-postbuild.mjs",
+    "vercel-build": "node ../../scripts/vercel-build.mjs",
     "seo:sitemap": "node scripts/seo-postbuild.mjs --sitemap",
     "seo:check": "node scripts/seo-verify.mjs",
     "preview": "vite preview",

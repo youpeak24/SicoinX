@@ -1,7 +1,11 @@
 // Build step on Vercel: server first, then the website.
+// Works whether Vercel runs it from the repo root or from the apps/web workspace.
 import { execSync } from 'node:child_process';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const run = (command) => execSync(command, { stdio: 'inherit' });
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const run = (command) => execSync(command, { stdio: 'inherit', cwd: root });
 
 run('npm run build:server');
 
